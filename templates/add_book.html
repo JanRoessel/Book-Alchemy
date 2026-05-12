@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+</head>
+<body>
+    <h1>Add Book</h1>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Title:<br>
+            <input type="text" name="title" required>
+        </label><br><br>
+
+        <label>ISBN:<br>
+            <input type="text" name="isbn" required>
+        </label><br><br>
+
+        <label>Publication Year:<br>
+            <input type="number" name="publication_year" min="1000" max="2100">
+        </label><br><br>
+
+        <label>Author:<br>
+            <select name="author_id" required>
+                <option value="">-- Select an Author --</option>
+                {% for author in authors %}
+                    <option value="{{ author.id }}">{{ author.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br><br>
+
+        <button type="submit">Add Book</button>
+    </form>
+
+    <br><a href="/">← Back to Home</a>
+</body>
+</html>

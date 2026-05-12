@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Library</title>
+</head>
+<body>
+    <h1>📚 My Library</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p style="color: green;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="/">
+        <input type="text" name="search" placeholder="Search by title..."
+               value="{{ search }}">
+        <button type="submit">Search</button>
+        {% if search %}
+            <a href="/">Clear</a>
+        {% endif %}
+    </form>
+
+    <p>
+        Sort by:
+        <a href="/?sort=title&search={{ search }}">Title</a> |
+        <a href="/?sort=author&search={{ search }}">Author</a>
+    </p>
+
+    {% if books %}
+        {% if search %}
+            <p>Showing results for: <strong>{{ search }}</strong></p>
+        {% endif %}
+
+        {% for book in books %}
+        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+            <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+                 alt="Cover of {{ book.title }}"
+                 style="width: 60px; margin-right: 15px;">
+            <div>
+                <strong>{{ book.title }}</strong> ({{ book.publication_year }})<br>
+                by {{ book.author.name }}<br>
+                <form method="POST" action="/book/{{ book.id }}/delete"
+                      onsubmit="return confirm('Delete {{ book.title }}?')">
+                    <button type="submit"
+                            style="color: red; background: none; border: none;
+                                   cursor: pointer; padding: 0; margin-top: 4px;">
+                        🗑 Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No books found matching "<strong>{{ search }}</strong>". <a href="/">Show all books</a></p>
+    {% endif %}
+
+    <hr>
+    <a href="/add_author">+ Add Author</a> |
+    <a href="/add_book">+ Add Book</a>
+</body>
+</html>

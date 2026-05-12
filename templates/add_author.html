@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Author</title>
+</head>
+<body>
+    <h1>Add Author</h1>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Name:<br>
+            <input type="text" name="name" required>
+        </label><br><br>
+
+        <label>Birth Date:<br>
+            <input type="date" name="birth_date">
+        </label><br><br>
+
+        <label>Date of Death:<br>
+            <input type="date" name="date_of_death">
+        </label><br><br>
+
+        <button type="submit">Add Author</button>
+    </form>
+
+    <br><a href="/">← Back to Home</a>
+</body>
+</html>
